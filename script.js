@@ -27,7 +27,7 @@ function initializeStatus()
         `\n=== ROLL =================================================================`;
 }
 
-function initializeSymbol(symbols)
+function initializeSymbol(curSymbols)
 {
     // シンボル
     // https://dekamoji-generator.com/
@@ -43,12 +43,12 @@ function initializeSymbol(symbols)
         ["　　　　", "　　　　", "　　　　", "　　　　", "　　　　", "　　　　"]
     ]
 
-    rollArea.textContent = `│${symbolData[symbols[0]][0]}│${symbolData[symbols[1]][0]}│${symbolData[symbols[2]][0]}│`+
-        `\n│${symbolData[symbols[0]][1]}│${symbolData[symbols[1]][1]}│${symbolData[symbols[2]][1]}│`+
-        `\n│${symbolData[symbols[0]][2]}│${symbolData[symbols[1]][2]}│${symbolData[symbols[2]][2]}│`+
-        `\n│${symbolData[symbols[0]][3]}│${symbolData[symbols[1]][3]}│${symbolData[symbols[2]][3]}│`+
-        `\n│${symbolData[symbols[0]][4]}│${symbolData[symbols[1]][4]}│${symbolData[symbols[2]][4]}│`+
-        `\n│${symbolData[symbols[0]][5]}│${symbolData[symbols[1]][5]}│${symbolData[symbols[2]][5]}│`;
+    rollArea.textContent = `│${symbolData[curSymbols[0]][0]}│${symbolData[curSymbols[1]][0]}│${symbolData[curSymbols[2]][0]}│`+
+        `\n│${symbolData[curSymbols[0]][1]}│${symbolData[curSymbols[1]][1]}│${symbolData[curSymbols[2]][1]}│`+
+        `\n│${symbolData[curSymbols[0]][2]}│${symbolData[curSymbols[1]][2]}│${symbolData[curSymbols[2]][2]}│`+
+        `\n│${symbolData[curSymbols[0]][3]}│${symbolData[curSymbols[1]][3]}│${symbolData[curSymbols[2]][3]}│`+
+        `\n│${symbolData[curSymbols[0]][4]}│${symbolData[curSymbols[1]][4]}│${symbolData[curSymbols[2]][4]}│`+
+        `\n│${symbolData[curSymbols[0]][5]}│${symbolData[curSymbols[1]][5]}│${symbolData[curSymbols[2]][5]}│`;
 }
 
 function initializeHold()
@@ -116,18 +116,18 @@ function showSymbol(rollType)
     switch (rollType)
     {
         case 2:
-            const symbols = new Set();
+            const curSymbols = new Set();
 
-            while (symbols.size < 3)
+            while (curSymbols.size < 3)
             {
-                symbols.add(Math.floor(Math.random() * 8));
+                curSymbols.add(Math.floor(Math.random() * 8));
             }
     }
 
-    return symbols;
+    return curSymbols;
 }
 
-function symbolRoll(rollType, symbols)
+function symbolRoll(rollType, curSymbols)
 {
 
 }
