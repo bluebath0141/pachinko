@@ -19,15 +19,31 @@ let addBallsLog = "";
 let holdList = [];
 let holdIconList = [];
 
-// シンボル
-// https://dekamoji-generator.com/
-
 function initializeStatus()
 {
     statusArea.textContent = `=== STATUS ===============================================================`+
         `\nCREDIT : ${credit}  /  BALLS : ${balls}  ${addBallsLog}`+
         `\nCOUNT : ${count}  /  TOTAL : ${countTotal}  /  BONUS : ${countBonus}`+
         `\n=== ROLL =================================================================`;
+}
+
+function initializeSymbol(rollType, symbols)
+{
+    // シンボル
+    // https://dekamoji-generator.com/
+    const symbolData = [
+        ["┏━━┓", "┃┏┓┃", "┃┃┃┃", "┃┃┃┃", "┃┗┛┃", "┗━━┛"],
+        ["┏━┓　", "┗┓┃　", "　┃┃　", "　┃┃　", "┏┛┗┓", "┗━━┛"],
+        ["┏━━┓", "┗━┓┃", "┏━┛┃", "┃┏━┛", "┃┗━┓", "┗━━┛"],
+        ["┏━━┓", "┗━┓┃", "┏━┛┃", "┗━┓┃", "┏━┛┃", "┗━━┛"],
+        ["┏┓┏┓", "┃┃┃┃", "┃┗┛┃", "┗━┓┃", "　　┃┃", "　　┗┛"],
+        ["┏━━┓", "┃┏━┛", "┃┗━┓", "┗━┓┃", "┏━┛┃", "┗━━┛"],
+        ["┏━━┓", "┃┏━┛", "┃┗━┓", "┃┏┓┃", "┃┗┛┃", "┗━━┛"],
+        ["┏━━┓", "┃┏┓┃", "┗┛┃┃", "　　┃┃", "　　┃┃", "　　┗┛"],
+        ["", "", "", "", "", ""]
+    ]
+
+
 }
 
 function initializeHold()
@@ -90,27 +106,25 @@ async function addBalls(value)
     initializeStatus();
 }
 
-function symbolRoll(result)
+function showSymbol(rollType)
 {
-    let symbols;
-
-    if (result)
+    switch (rollType)
     {
+        case 2:
+            const symbols = new Set();
 
-    }
-    else
-    {
-        do
-        {
-            symbols = Array.from(
-                { length: 3},
-                () => Math.floor(Math.random() * 7) + 1
-            );
-        }
-        while (symbols[0] == symbols[1] && symbols[1] == symbols[2]);
+            while (symbols.size < 3)
+            {
+                symbols.add(Math.floor(Math.random() * 8));
+            }
     }
 
     return symbols;
+}
+
+function symbolRoll(rollType, symbols)
+{
+
 }
 
 function mainButton_Click()
@@ -235,8 +249,8 @@ async function roll()
             }
             else
             {
-                const symbol = symbolRoll(false);
-                writeLog(`${symbol[0]} ${symbol[1]} ${symbol[2]}`);
+                const symbol = symbolRoll(2);
+                writeLog(`${showSymbol[0]} ${showSymbol[1]} ${showSymbol[2]}`);
             }
 
             holdList.splice(0, 1);
