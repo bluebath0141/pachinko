@@ -282,6 +282,7 @@ async function main()
     }
 }
 
+writeLog("b1.07")
 initializeStatus();
 initializeSymbol([7, 7, 7]);
 initializeHold();
