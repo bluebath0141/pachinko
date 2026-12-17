@@ -27,7 +27,7 @@ function initializeStatus()
         `\n=== ROLL =================================================================`;
 }
 
-function initializeSymbol(rollType, symbols)
+function initializeSymbol(symbols)
 {
     // シンボル
     // https://dekamoji-generator.com/
@@ -40,10 +40,15 @@ function initializeSymbol(rollType, symbols)
         ["┏━━┓", "┃┏━┛", "┃┗━┓", "┗━┓┃", "┏━┛┃", "┗━━┛"],
         ["┏━━┓", "┃┏━┛", "┃┗━┓", "┃┏┓┃", "┃┗┛┃", "┗━━┛"],
         ["┏━━┓", "┃┏┓┃", "┗┛┃┃", "　　┃┃", "　　┃┃", "　　┗┛"],
-        ["", "", "", "", "", ""]
+        ["　　　　", "　　　　", "　　　　", "　　　　", "　　　　", "　　　　"]
     ]
 
-
+    rollArea.textContent = `│${symbolData[symbols[1]][1]}│${symbolData[symbols[2]][1]}│${symbolData[symbols[3]][1]}│`+
+        `\n│${symbolData[symbols[1]][2]}│${symbolData[symbols[2]][2]}│${symbolData[symbols[3]][2]}│`+
+        `\n│${symbolData[symbols[1]][3]}│${symbolData[symbols[2]][3]}│${symbolData[symbols[3]][3]}│`+
+        `\n│${symbolData[symbols[1]][4]}│${symbolData[symbols[2]][4]}│${symbolData[symbols[3]][4]}│`+
+        `\n│${symbolData[symbols[1]][5]}│${symbolData[symbols[2]][5]}│${symbolData[symbols[3]][5]}│`+
+        `\n│${symbolData[symbols[1]][6]}│${symbolData[symbols[2]][6]}│${symbolData[symbols[3]][6]}│`;
 }
 
 function initializeHold()
@@ -275,8 +280,9 @@ async function main()
     }
 }
 
-initializeHold();
 initializeStatus();
+initializeSymbol((7, 7, 7));
+initializeHold();
 main();
 roll();
 
