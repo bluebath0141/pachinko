@@ -29,6 +29,8 @@ function initializeStatus()
 
 function initializeSymbol(curSymbols)
 {
+    console.log(curSymbols);
+
     // シンボル
     // https://dekamoji-generator.com/
     const symbolData = [
